@@ -1,158 +1,138 @@
 
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
 
-const products = [
+const heroSlides = [
   {
-    name: "African Craft",
     image:
-      "https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=700&q=85",
-    className: "left-0 top-16 h-48 w-36 rotate-[-8deg] md:h-64 md:w-48",
+      "https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=2000&q=90",
+    title: "Discover local.",
+    highlight: "Shop meaningful.",
+    description:
+      "Explore beautiful crafts, unique finds, and products made with creativity and care.",
   },
   {
-    name: "Fresh Living",
     image:
-      "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=700&q=85",
-    className: "right-0 top-0 h-56 w-40 rotate-[8deg] md:h-72 md:w-52",
+      "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=2000&q=90",
+    title: "Fresh choices.",
+    highlight: "Everyday living.",
+    description:
+      "Find everyday essentials and fresh products while supporting local sellers.",
   },
   {
-    name: "Made with Love",
     image:
-      "https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=700&q=85",
-    className:
-      "bottom-0 left-1/2 h-48 w-40 -translate-x-1/2 rotate-[-3deg] md:h-64 md:w-52",
+      "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=2000&q=90",
+    title: "Find your style.",
+    highlight: "Express yourself.",
+    description:
+      "Discover collections that bring together personal style and local creativity.",
   },
 ];
 
 export default function LandingHero() {
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveSlide((current) => (current + 1) % heroSlides.length);
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  const slide = heroSlides[activeSlide];
+
   return (
-    <section className="relative overflow-hidden px-6 py-20 md:py-28 lg:px-10">
-      <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-[#C58B45]/10 blur-3xl" />
-      <div className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-[#173F35]/10 blur-3xl" />
+    <section className="relative flex min-h-[680px] items-center overflow-hidden bg-[#173F35] md:min-h-[760px]">
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={slide.image}
+          initial={{ opacity: 0, scale: 1.08 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 1.2, ease: "easeInOut" }}
+          className="absolute inset-0"
+        >
+          <img
+            src={slide.image}
+            alt="Isoko marketplace collection"
+            className="h-full w-full object-cover"
+          />
+        </motion.div>
+      </AnimatePresence>
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2">
-        <div className="z-10">
+      <div className="absolute inset-0 bg-gradient-to-r from-[#102D26]/95 via-[#102D26]/75 to-[#102D26]/20" />
+      <div className="absolute inset-0 bg-black/10" />
+
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-28 lg:px-10">
+        <AnimatePresence mode="wait">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="mb-8 inline-flex items-center gap-2 rounded-full border border-[#C58B45]/30 bg-white/60 px-4 py-2 text-sm font-medium text-[#173F35]"
-          >
-            <Sparkles size={16} className="text-[#C58B45]" />
-            Discover the beauty of local shopping
-          </motion.div>
-
-          <motion.h1
+            key={activeSlide}
             initial={{ opacity: 0, y: 35 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.15 }}
-            className="max-w-2xl text-5xl font-bold leading-[1.12] tracking-tight text-[#173F35] md:text-7xl"
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.7 }}
+            className="max-w-3xl"
           >
-            Discover local.
-            <br />
-            Shop <span className="font-serif italic text-[#C58B45]">meaningful.</span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="mt-7 max-w-lg text-base leading-8 text-[#252820]/65 md:text-lg"
-          >
-            Your marketplace for everyday essentials and unique finds.
-            Explore products, support local sellers, and enjoy a shopping
-            experience made for you.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.45 }}
-            className="mt-10 flex flex-wrap items-center gap-4"
-          >
-            <a
-              href="#shop"
-              className="group inline-flex items-center gap-3 rounded-full bg-[#173F35] px-8 py-4 font-semibold text-white shadow-lg shadow-[#173F35]/15 transition-all duration-300 hover:-translate-y-1 hover:bg-[#C58B45]"
-            >
-              Explore the market
-              <ArrowRight
-                size={18}
-                className="transition-transform group-hover:translate-x-1"
-              />
-            </a>
-
-            <a
-              href="#story"
-              className="rounded-full border border-[#173F35]/20 px-8 py-4 font-semibold text-[#173F35] transition-all hover:border-[#C58B45] hover:text-[#C58B45]"
-            >
-              Our story
-            </a>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.8, duration: 1 }}
-            className="mt-14 flex items-center gap-10 border-t border-[#173F35]/10 pt-7"
-          >
-            <div>
-              <p className="text-2xl font-bold text-[#173F35]">Local</p>
-              <p className="mt-1 text-xs text-[#252820]/55">Products & sellers</p>
+            <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-3 text-sm font-medium text-white backdrop-blur-md">
+              <Sparkles size={17} className="text-[#E3B56D]" />
+              Discover the beauty of local shopping
             </div>
 
-            <div className="h-10 w-px bg-[#173F35]/15" />
+            <h1 className="text-5xl font-bold leading-[1.15] tracking-tight text-white md:text-7xl lg:text-8xl">
+              {slide.title}
+              <br />
+              <span className="font-serif italic text-[#E3B56D]">
+                {slide.highlight}
+              </span>
+            </h1>
 
-            <div>
-              <p className="text-2xl font-bold text-[#173F35]">Simple</p>
-              <p className="mt-1 text-xs text-[#252820]/55">Shopping experience</p>
-            </div>
+            <p className="mt-8 max-w-xl text-base leading-8 text-white/80 md:text-lg">
+              {slide.description}
+            </p>
 
-            <div className="h-10 w-px bg-[#173F35]/15" />
-
-            <div>
-              <p className="text-2xl font-bold text-[#173F35]">Secure</p>
-              <p className="mt-1 text-xs text-[#252820]/55">Cart management</p>
-            </div>
-          </motion.div>
-        </div>
-
-        <div className="relative mx-auto h-[440px] w-full max-w-lg md:h-[560px]">
-          <motion.div
-            animate={{ rotate: [0, 5, 0], scale: [1, 1.03, 1] }}
-            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#C58B45]/30 md:h-[420px] md:w-[420px]"
-          />
-
-          <div className="absolute inset-0">
-            {products.map((product, index) => (
-              <motion.div
-                key={product.name}
-                initial={{ opacity: 0, scale: 0.8, y: 35 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.25 + index * 0.2 }}
-                className={`absolute overflow-hidden rounded-3xl border-4 border-white shadow-2xl ${product.className}`}
+            <div className="mt-10 flex flex-wrap items-center gap-5">
+              <a
+                href="#shop"
+                className="group inline-flex items-center gap-3 rounded-full bg-[#C58B45] px-8 py-4 font-semibold text-white shadow-xl transition-all duration-300 hover:-translate-y-1 hover:bg-[#A96F2F]"
               >
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  className="h-full w-full object-cover"
+                Explore the market
+                <ArrowRight
+                  size={19}
+                  className="transition-transform group-hover:translate-x-1"
                 />
-              </motion.div>
-            ))}
-          </div>
+              </a>
 
-          <motion.div
-            animate={{ y: [0, -12, 0] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute right-0 top-1/2 z-20 rounded-2xl border border-white/70 bg-white/90 p-4 shadow-xl backdrop-blur-md"
-          >
-            <p className="text-xs font-medium text-[#252820]/50">
-              Shopping made simple
-            </p>
-            <p className="mt-1 font-bold text-[#173F35]">
-              Made for your everyday.
-            </p>
+              <a
+                href="#story"
+                className="rounded-full border border-white/50 px-8 py-4 font-semibold text-white transition-colors hover:bg-white hover:text-[#173F35]"
+              >
+                Our story
+              </a>
+            </div>
           </motion.div>
+        </AnimatePresence>
+
+        <div className="mt-16 flex items-center gap-3">
+          {heroSlides.map((item, index) => (
+            <button
+              key={item.title}
+              type="button"
+              aria-label={`Show slide ${index + 1}`}
+              aria-current={activeSlide === index ? "true" : undefined}
+              onClick={() => setActiveSlide(index)}
+              className={`h-1.5 rounded-full transition-all duration-500 ${
+                activeSlide === index
+                  ? "w-14 bg-[#E3B56D]"
+                  : "w-7 bg-white/50 hover:bg-white"
+              }`}
+            />
+          ))}
+
+          <span className="ml-3 text-sm font-medium tracking-widest text-white/70">
+            0{activeSlide + 1} / 0{heroSlides.length}
+          </span>
         </div>
       </div>
     </section>
