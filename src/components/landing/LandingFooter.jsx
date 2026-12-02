@@ -2,24 +2,36 @@
 import { motion } from "framer-motion";
 import {
   ShoppingBag,
-  Instagram,
-  Facebook,
-  Twitter,
   ArrowUpRight,
+  Mail,
+  Globe,
+  Heart,
 } from "lucide-react";
 
 const footerLinks = [
   {
     title: "Explore",
-    links: ["Home", "Shop", "Our Story"],
+    links: [
+      { name: "Home", href: "/" },
+      { name: "Shop", href: "#shop" },
+      { name: "Our Story", href: "#story" },
+    ],
   },
   {
     title: "Support",
-    links: ["Help Center", "Contact Us", "FAQs"],
+    links: [
+      { name: "Help Center", href: "#story" },
+      { name: "Contact Us", href: "mailto:hello@isoko.rw" },
+      { name: "FAQs", href: "#story" },
+    ],
   },
   {
     title: "Discover",
-    links: ["Local Products", "New Arrivals", "Our Community"],
+    links: [
+      { name: "Local Products", href: "#products" },
+      { name: "New Arrivals", href: "#products" },
+      { name: "Our Community", href: "#story" },
+    ],
   },
 ];
 
@@ -47,18 +59,9 @@ export default function LandingFooter() {
               Discover something meaningful with Isoko.
             </p>
 
-            <div className="mt-7 flex gap-3">
-              {[Instagram, Facebook, Twitter].map((Icon, index) => (
-                <motion.a
-                  key={index}
-                  href="#"
-                  whileHover={{ y: -4, backgroundColor: "#C58B45" }}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 transition-colors"
-                  aria-label="Social media"
-                >
-                  <Icon size={17} />
-                </motion.a>
-              ))}
+            <div className="mt-7 flex items-center gap-3 text-sm text-white/60">
+              <Globe size={17} className="text-[#C58B45]" />
+              <span>Discover. Shop. Support local.</span>
             </div>
           </div>
 
@@ -70,12 +73,13 @@ export default function LandingFooter() {
 
               <ul className="space-y-4">
                 {group.links.map((link) => (
-                  <li key={link}>
+                  <li key={link.name}>
                     <a
-                      href="#"
-                      className="text-sm text-white/65 transition-colors hover:text-white"
+                      href={link.href}
+                      className="inline-flex items-center gap-2 text-sm text-white/65 transition-colors hover:text-white"
                     >
-                      {link}
+                      {link.name}
+                      <ArrowUpRight size={13} />
                     </a>
                   </li>
                 ))}
@@ -84,16 +88,15 @@ export default function LandingFooter() {
           ))}
         </div>
 
-        <div className="flex flex-col justify-between gap-5 pt-8 text-sm text-white/50 sm:flex-row">
-          <p>© {new Date().getFullYear()} Isoko. All rights reserved.</p>
+        <div className="flex flex-col justify-between gap-5 pt-8 text-sm text-white/50 sm:flex-row sm:items-center">
+          <p>
+            © {new Date().getFullYear()} Isoko. All rights reserved.
+          </p>
 
-          <a
-            href="#"
-            className="inline-flex items-center gap-2 transition-colors hover:text-[#C58B45]"
-          >
-            Made with purpose
-            <ArrowUpRight size={15} />
-          </a>
+          <p className="inline-flex items-center gap-2">
+            Made with <Heart size={15} className="text-[#C58B45]" /> for local
+            shopping
+          </p>
         </div>
       </div>
     </footer>
