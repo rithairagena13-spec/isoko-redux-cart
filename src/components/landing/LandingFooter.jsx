@@ -1,9 +1,9 @@
 
+
 import { motion } from "framer-motion";
 import {
   ShoppingBag,
   ArrowUpRight,
-  Mail,
   Globe,
   Heart,
 } from "lucide-react";
@@ -37,8 +37,12 @@ const footerLinks = [
 
 export default function LandingFooter() {
   return (
-    <footer
+    <motion.footer
       id="story"
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.7 }}
       className="bg-[#173F35] px-6 pb-8 pt-16 text-[#F5F1E8] lg:px-10"
     >
       <div className="mx-auto max-w-7xl">
@@ -94,11 +98,12 @@ export default function LandingFooter() {
           </p>
 
           <p className="inline-flex items-center gap-2">
-            Made with <Heart size={15} className="text-[#C58B45]" /> for local
-            shopping
+            Made with
+            <Heart size={15} className="text-[#C58B45]" />
+            for local shopping
           </p>
         </div>
       </div>
-    </footer>
+    </motion.footer>
   );
 }
