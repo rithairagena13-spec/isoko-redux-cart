@@ -35,8 +35,15 @@ const categories = [
 
 export default function LandingCategories() {
   return (
-    <section id="shop" className="bg-white px-6 py-24 lg:px-10">
-      <div className="mx-auto max-w-7xl">
+    <section id="shop" className="w-full bg-white py-24">
+      <div
+        className="mx-auto"
+        style={{
+          width: "90%",
+          maxWidth: "1360px",
+          marginInline: "auto",
+        }}
+      >
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
