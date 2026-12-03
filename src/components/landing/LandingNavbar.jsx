@@ -55,7 +55,7 @@ export default function LandingNavbar() {
           ))}
         </div>
 
-        <div className="hidden items-center gap-5 md:flex">
+        <div className="hidden items-center gap-10 md:flex lg:gap-12">
           <CartBadge />
 
           <a
