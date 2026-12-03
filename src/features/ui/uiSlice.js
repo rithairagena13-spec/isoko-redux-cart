@@ -1,5 +1,6 @@
 
 import { createSlice } from "@reduxjs/toolkit";
+import { addToCart } from "../cart/cartSlice";
 
 const initialState = {
   isCartOpen: false,
@@ -8,6 +9,7 @@ const initialState = {
 const uiSlice = createSlice({
   name: "ui",
   initialState,
+
   reducers: {
     openCart: (state) => {
       state.isCartOpen = true;
@@ -20,6 +22,12 @@ const uiSlice = createSlice({
     toggleCart: (state) => {
       state.isCartOpen = !state.isCartOpen;
     },
+  },
+
+  extraReducers: (builder) => {
+    builder.addCase(addToCart, (state) => {
+      state.isCartOpen = true;
+    });
   },
 });
 
