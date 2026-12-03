@@ -35,7 +35,7 @@ const categories = [
 
 export default function LandingCategories() {
   return (
-    <section id="shop" className="w-full bg-white py-24">
+    <section id="shop" className="w-full bg-white pt-24 pt-36 lg:pb-44">
       <div
         className="mx-auto"
         style={{
