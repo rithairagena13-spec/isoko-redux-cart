@@ -7,5 +7,6 @@ const api = axios.create({
 
 export const fetchProducts = async () => {
   const response = await api.get("/products?limit=0");
-  return response.data.products;
+
+  return [...response.data.products].reverse();
 };
