@@ -27,7 +27,8 @@ export const selectCartDiscount = createSelector(
 
 export const selectDeliveryFee = createSelector(
   [selectCartSubtotal],
-  (subtotal) => (subtotal > 0 ? 2000 : 0)
+  (subtotal) =>
+    subtotal === 0 || subtotal >= 65000 ? 0 : 3900
 );
 
 export const selectCartTotal = createSelector(
