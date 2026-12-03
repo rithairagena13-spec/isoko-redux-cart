@@ -1,35 +1,41 @@
-# Isoko — Rwandan Online Grocery Marketplace
+# Isoko — Rwandan Online Marketplace
 
 **Discover. Shop. Enjoy.**
 
-Isoko is a modern, responsive online grocery marketplace designed to provide a smooth and convenient shopping experience. It allows customers to explore grocery products, add items to their shopping cart, manage quantities, apply discount coupons, and view their order totals in Rwandan Francs (RWF).
+Isoko is a modern, responsive online marketplace inspired by the traditional Rwandan marketplace. It provides a convenient digital shopping experience where customers can explore products across different categories, add items to their shopping cart, manage quantities, apply discount coupons, and view their order totals in Rwandan Francs (RWF).
 
-The application combines a polished user interface with modern React state-management and data-fetching technologies.
+The application combines a polished user interface with modern React data-fetching and state-management technologies.
 
 ---
 
 ## Project Overview
 
-Isoko (meaning *market* in Kinyarwanda) brings a modern digital shopping experience to a familiar marketplace concept.
+Isoko (meaning *market* in Kinyarwanda) brings the marketplace experience into a modern digital environment.
 
 The project focuses on:
-- A clean and attractive shopping interface.
+
+- A clean, attractive, and responsive shopping interface.
 - Dynamic product fetching from an external API.
-- Reliable shopping cart management using Redux Toolkit.
-- Efficient server-state management using TanStack Query.
+- Shopping cart management using Redux Toolkit.
+- Server-state management using TanStack Query.
 - Automatic cart persistence using browser local storage.
-- Responsive layouts and accessible interactions.
+- Coupon validation and discount calculations.
+- Accessible interactions and smooth animations.
 
 ## Features
 
 ### 1. Product Discovery
-- Fetches grocery products dynamically from the DummyJSON API.
+
+- Fetches products dynamically from the DummyJSON API.
+- Supports products across multiple marketplace categories.
 - Displays product images, names, prices, categories, and available stock.
 - Responsive product grid.
 - Loading skeletons while products are being fetched.
 - Error handling with a retry option.
+- Featured product ordering to showcase different categories.
 
 ### 2. Shopping Cart
+
 - Add products to the shopping cart.
 - Automatically increase quantity when adding an existing product.
 - Increase and decrease product quantities.
@@ -40,15 +46,26 @@ The project focuses on:
 - Live shopping cart badge showing the total item count.
 
 ### 3. Order Summary
+
 - Automatically calculates the subtotal.
 - Calculates discounts from applied coupons.
-- Includes a delivery fee of 2,000 RWF when the cart is not empty.
+- Calculates delivery fees according to the workshop pricing rules.
 - Calculates the final order total.
 - Displays all amounts in Rwandan Francs.
 
+**Delivery rules:**
+
+| Order subtotal | Delivery fee |
+|---|---:|
+| Empty cart | Free |
+| Below 65,000 RWF | 3,900 RWF |
+| 65,000 RWF or above | Free |
+
+The delivery threshold is calculated using the subtotal before coupon discounts.
+
 ### 4. Discount Coupons
 
-Two coupon codes are available:
+Two coupon codes are supported:
 
 | Coupon Code | Discount |
 |---|---:|
@@ -57,13 +74,17 @@ Two coupon codes are available:
 
 Customers can apply or remove coupons and see the discount reflected in their order summary.
 
+Invalid coupon codes are handled through Redux state and displayed to the customer.
+
 ### 5. Cart Persistence
+
 - Shopping cart information is saved in browser local storage.
 - Cart contents remain available after refreshing the page.
 - Only cart data is persisted.
 - The cart drawer starts closed when the application loads.
 
 ### 6. Shopping Cart Drawer
+
 - Opens automatically when a product is added.
 - Displays selected products and their quantities.
 - Includes order summary and coupon functionality.
@@ -86,7 +107,7 @@ Customers can apply or remove coupons and see the discount reflected in their or
 | Axios | Making HTTP requests |
 | Framer Motion | Animations and transitions |
 | Lucide React | Interface icons |
-| DummyJSON API | Grocery product data |
+| DummyJSON API | Sample marketplace product data |
 
 ---
 
@@ -191,18 +212,18 @@ http://localhost:5173/
 
 ## API Integration
 
-Isoko uses the DummyJSON grocery products endpoint:
+Isoko uses the DummyJSON API to retrieve sample marketplace products.
 
-**API Endpoint:**
+**API endpoint:**
 
-https://dummyjson.com/products/category/groceries
+https://dummyjson.com/products?limit=0
 
 Axios handles HTTP requests, while TanStack Query manages the server state.
 
 The product query uses:
 
 ```js
-queryKey: ["products", "groceries"]
+queryKey: ["products", "all"]
 ```
 
 A five-minute stale time helps reduce unnecessary refetching.
@@ -216,7 +237,8 @@ The application separates server state from client-side application state.
 ### TanStack Query — Product Data
 
 TanStack Query manages:
-- Fetching grocery products.
+
+- Fetching marketplace products.
 - Loading and error states.
 - Caching product responses.
 - Refetching product data when needed.
@@ -224,15 +246,21 @@ TanStack Query manages:
 ### Redux Toolkit — Shopping Cart
 
 Redux Toolkit manages:
-- Cart items.
-- Product quantities.
-- Coupon information.
+
+- Cart items and quantities.
+- Coupon information and validation errors.
 - Cart actions.
 - Shopping cart calculations.
 
 The UI slice separately manages the shopping cart drawer's visibility.
 
-This separation makes the application easier to maintain and keeps product fetching independent of cart interactions.
+**Why separate them?**
+
+Product information comes from an external API, so TanStack Query is responsible for fetching and caching it.
+
+The shopping cart represents customer interactions and application state, so Redux Toolkit manages it.
+
+This separation keeps product fetching independent of cart interactions and makes the application easier to maintain.
 
 ### Memoized Selectors
 
@@ -252,7 +280,7 @@ Memoization helps avoid unnecessary recalculations when the relevant state has n
 
 Product prices are obtained from the API in USD and displayed in Rwandan Francs.
 
-The application currently uses a fixed conversion rate:
+The application uses a fixed conversion rate:
 
 ```js
 const RWF_RATE = 1300;
@@ -274,35 +302,13 @@ Isoko uses a warm, elegant visual identity inspired by a modern marketplace.
 | Charcoal | `#252820` | Main text |
 
 The interface also includes:
+
 - Responsive layouts.
 - Smooth hover effects and animations.
 - Clear visual feedback.
 - Keyboard-accessible interactions.
 - Consistent typography and spacing.
 
----
-
-## Testing Checklist
-
-The following functionality should be verified during testing:
-
-- [x] Products load from the DummyJSON API.
-- [x] Products can be added to the cart.
-- [x] Adding the same product increases its quantity.
-- [x] Product quantity cannot exceed available stock.
-- [x] Decreasing quantity to zero removes the product.
-- [x] Cart drawer opens when adding a product.
-- [x] Cart drawer supports Escape-key closing.
-- [x] Keyboard focus management is implemented.
-- [ ] `MURAKOZE10` applies a 10% discount.
-- [ ] `ISOKO20` applies a 20% discount.
-- [ ] Invalid coupon codes are rejected.
-- [ ] Coupons can be removed.
-- [ ] Cart persists after refreshing the page.
-- [ ] Mobile responsiveness is verified.
-- [ ] Production build completes successfully.
-
----
 
 ## Future Improvements
 
@@ -311,7 +317,7 @@ Potential improvements include:
 - User authentication and customer accounts.
 - Product search and category filtering.
 - Product detail pages.
-- A checkout and payment experience.
+- A complete checkout and payment experience.
 - Order history and tracking.
 - Live currency conversion.
 - Backend integration and persistent customer orders.
@@ -328,12 +334,15 @@ Potential improvements include:
 
 ## Acknowledgements
 
-- [DummyJSON](https://dummyjson.com/) for sample grocery product data.
+- [DummyJSON](https://dummyjson.com/) for sample marketplace product data.
 - [React](https://react.dev/) for the frontend library.
 - [Redux Toolkit](https://redux-toolkit.js.org/) for state management.
 - [TanStack Query](https://tanstack.com/query/latest) for server-state management.
 - [Tailwind CSS](https://tailwindcss.com/) for styling.
+- [Lucide](https://lucide.dev/) for interface icons.
 
 ---
 
 **Isoko — Bringing the marketplace experience closer to you.**
+
+**Discover. Shop. Enjoy.**
