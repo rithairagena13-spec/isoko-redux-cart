@@ -1,17 +1,25 @@
 
 import { createSlice } from "@reduxjs/toolkit";
 
+const COUPONS = {
+  MURAKOZE10: 10,
+  ISOKO20: 20,
+};
+
 const initialState = {
   items: [],
   coupon: null,
+  couponError: null,
 };
 
 const cartSlice = createSlice({
   name: "cart",
   initialState,
+
   reducers: {
     addToCart: (state, action) => {
       const product = action.payload;
+
       const existingItem = state.items.find(
         (item) => item.id === product.id
       );
@@ -63,26 +71,27 @@ const cartSlice = createSlice({
     clearCart: (state) => {
       state.items = [];
       state.coupon = null;
+      state.couponError = null;
     },
 
     applyCoupon: (state, action) => {
-      const validCoupons = {
-        MURAKOZE10: 10,
-        ISOKO20: 20,
-      };
-
       const code = action.payload.trim().toUpperCase();
 
-      if (validCoupons[code]) {
+      if (COUPONS[code]) {
         state.coupon = {
           code,
-          discount: validCoupons[code],
+          discount: COUPONS[code],
         };
+
+        state.couponError = null;
+      } else {
+        state.couponError = `"${code}" is not a valid coupon`;
       }
     },
 
     removeCoupon: (state) => {
       state.coupon = null;
+      state.couponError = null;
     },
   },
 });
