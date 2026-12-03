@@ -51,9 +51,9 @@ The project focuses on:
 - Calculates discounts from applied coupons.
 - Calculates delivery fees according to the workshop pricing rules.
 - Calculates the final order total.
-- Displays all amounts in Rwandan Francs.
+- Displays all amounts in Rwandan Francs (RWF).
 
-**Delivery rules:**
+**Delivery rules**
 
 | Order subtotal | Delivery fee |
 |---|---:|
@@ -129,11 +129,6 @@ isoko-redux-cart/
 │   │
 │   ├── components/
 │   │   ├── landing/
-│   │   │   ├── LandingNavbar.jsx
-│   │   │   ├── LandingHero.jsx
-│   │   │   ├── LandingCategories.jsx
-│   │   │   └── LandingFooter.jsx
-│   │   │
 │   │   └── layout/
 │   │
 │   ├── features/
@@ -159,10 +154,13 @@ isoko-redux-cart/
 │   ├── index.css
 │   └── main.jsx
 │
+├── devtools-session.json
 ├── index.html
 ├── package.json
 └── README.md
 ```
+
+*Note: The architecture above highlights the main project files. Keep the actual folder and file names synchronized with your repository.*
 
 ---
 
@@ -216,7 +214,7 @@ Isoko uses the DummyJSON API to retrieve sample marketplace products.
 
 **API endpoint:**
 
-https://dummyjson.com/products?limit=0
+[https://dummyjson.com/products?limit=0](https://dummyjson.com/products?limit=0)
 
 Axios handles HTTP requests, while TanStack Query manages the server state.
 
@@ -254,7 +252,7 @@ Redux Toolkit manages:
 
 The UI slice separately manages the shopping cart drawer's visibility.
 
-**Why separate them?**
+### Why Separate Them?
 
 Product information comes from an external API, so TanStack Query is responsible for fetching and caching it.
 
@@ -309,6 +307,7 @@ The interface also includes:
 - Keyboard-accessible interactions.
 - Consistent typography and spacing.
 
+---
 
 ## Future Improvements
 
@@ -326,8 +325,12 @@ Potential improvements include:
 
 ## Project Information
 
-**Project:** Isoko Redux Shopping Cart  
-**Category:** Advanced Frontend Development  
+**Project:** Isoko — Rwandan Online Marketplace
+
+**Developer:** Ritha IRAGENA
+
+**Category:** Advanced Frontend Development
+
 **Repository:** [GitHub — Isoko Redux Cart](https://github.com/rithairagena13-spec/isoko-redux-cart)
 
 ---
@@ -346,14 +349,3 @@ Potential improvements include:
 **Isoko — Bringing the marketplace experience closer to you.**
 
 **Discover. Shop. Enjoy.**
-
-
-## Project Information
-
-**Project:** Isoko — Rwandan Online Marketplace
-
-**Developer:** Ritha IRAGENA
-
-**Category:** Advanced Frontend Development
-
-**Repository:** [GitHub — Isoko Redux Cart](https://github.com/rithairagena13-spec/isoko-redux-cart)
