@@ -4,7 +4,7 @@ import { fetchProducts } from "../../api/products";
 
 export default function useProducts() {
   return useQuery({
-    queryKey: ["products", "groceries"],
+    queryKey: ["products", "all"],
     queryFn: fetchProducts,
     staleTime: 5 * 60 * 1000,
   });
