@@ -9,6 +9,9 @@ export default function LandingPage() {
       <LandingNavbar />
       <LandingHero />
       <LandingCategories />
+
+      <div className="h-24 w-full bg-white lg:h-32" />
+
       <LandingFooter />
     </main>
   );
