@@ -44,3 +44,14 @@ a {
   background: #C58B45;
   color: #FFFFFF;
 }
+
+
+/* Accessible keyboard focus styles */
+@layer base {
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible {
+    outline: 3px solid #C58B45;
+    outline-offset: 3px;
+  }
+}
