@@ -1,11 +1,18 @@
 
 import { motion } from "framer-motion";
 import { ShoppingBag } from "lucide-react";
+import { useDispatch } from "react-redux";
+import { addToCart } from "../cart/cartSlice";
 
 const RWF_RATE = 1300;
 
 export default function ProductCard({ product }) {
+  const dispatch = useDispatch();
   const priceInRWF = product.price * RWF_RATE;
+
+  const handleAddToCart = () => {
+    dispatch(addToCart(product));
+  };
 
   return (
     <motion.article
@@ -41,6 +48,7 @@ export default function ProductCard({ product }) {
 
         <button
           type="button"
+          onClick={handleAddToCart}
           disabled={product.stock === 0}
           className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-[#173F35] px-5 py-3 font-semibold text-white transition-colors hover:bg-[#C58B45] disabled:cursor-not-allowed disabled:bg-gray-400"
         >
