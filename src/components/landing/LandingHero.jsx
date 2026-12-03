@@ -44,7 +44,7 @@ export default function LandingHero() {
   const slide = heroSlides[activeSlide];
 
   return (
-    <section className="relative flex min-h-[680px] items-center overflow-hidden bg-[#173F35] md:min-h-[760px]">
+    <section className="relative flex min-h-[680px] items-center overflow-hidden bg-[#173F35] md:min-h-[760px] lg:min-h-[820px]">
       <AnimatePresence mode="wait">
         <motion.div
           key={slide.image}
@@ -65,7 +65,14 @@ export default function LandingHero() {
       <div className="absolute inset-0 bg-gradient-to-r from-[#102D26]/95 via-[#102D26]/75 to-[#102D26]/20" />
       <div className="absolute inset-0 bg-black/10" />
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-28 lg:px-10">
+      <div
+  className="relative z-10 py-28 lg:py-36"
+  style={{
+    width: "90%",
+    maxWidth: "1360px",
+    marginInline: "auto",
+  }}
+>
         <AnimatePresence mode="wait">
           <motion.div
             key={activeSlide}
@@ -95,7 +102,7 @@ export default function LandingHero() {
             <div className="mt-10 flex flex-wrap items-center gap-5">
               <a
                 href="#shop"
-                className="group inline-flex items-center gap-3 rounded-full bg-[#C58B45] px-8 py-4 font-semibold text-white shadow-xl transition-all duration-300 hover:-translate-y-1 hover:bg-[#A96F2F]"
+                className="group inline-flex min-h-[60px] items-center gap-3 rounded-full bg-[#C58B45] px-9 py-5 font-semibold text-white shadow-xl transition-all duration-300 hover:-translate-y-1 hover:bg-[#A96F2F]"
               >
                 Explore the market
                 <ArrowRight
@@ -106,7 +113,7 @@ export default function LandingHero() {
 
               <a
                 href="#story"
-                className="rounded-full border border-white/50 px-8 py-4 font-semibold text-white transition-colors hover:bg-white hover:text-[#173F35]"
+                className="inline-flex min-h-[60px] items-center rounded-full border border-white/50 px-9 py-5 font-semibold text-white transition-colors hover:bg-white hover:text-[#173F35]"
               >
                 Our story
               </a>

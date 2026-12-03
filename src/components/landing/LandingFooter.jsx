@@ -1,5 +1,4 @@
 
-
 import { motion } from "framer-motion";
 import {
   ShoppingBag,
@@ -43,9 +42,16 @@ export default function LandingFooter() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.7 }}
-      className="bg-[#173F35] px-6 pb-8 pt-16 text-[#F5F1E8] lg:px-10"
+      className="w-full bg-[#173F35] py-16 pb-8 text-[#F5F1E8]"
     >
-      <div className="mx-auto max-w-7xl">
+      <div
+        className="mx-auto"
+        style={{
+          width: "90%",
+          maxWidth: "1360px",
+          marginInline: "auto",
+        }}
+      >
         <div className="grid gap-14 border-b border-white/15 pb-14 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="flex items-center gap-3">
