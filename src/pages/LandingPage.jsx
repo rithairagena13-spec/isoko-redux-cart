@@ -3,6 +3,7 @@ import LandingNavbar from "../components/landing/LandingNavbar";
 import LandingHero from "../components/landing/LandingHero";
 import LandingCategories from "../components/landing/LandingCategories";
 import LandingFooter from "../components/landing/LandingFooter";
+import ProductGrid from "../features/products/ProductGrid";
 
 export default function LandingPage() {
   return (
@@ -16,6 +17,8 @@ export default function LandingPage() {
       <LandingCategories />
 
       <div className="h-24 w-full bg-white lg:h-32" />
+
+      <ProductGrid />
 
       <LandingFooter />
     </main>
