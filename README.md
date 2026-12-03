@@ -346,3 +346,14 @@ Potential improvements include:
 **Isoko — Bringing the marketplace experience closer to you.**
 
 **Discover. Shop. Enjoy.**
+
+
+## Project Information
+
+**Project:** Isoko — Rwandan Online Marketplace
+
+**Developer:** Ritha IRAGENA
+
+**Category:** Advanced Frontend Development
+
+**Repository:** [GitHub — Isoko Redux Cart](https://github.com/rithairagena13-spec/isoko-redux-cart)
