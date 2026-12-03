@@ -7,10 +7,11 @@ import {
   X,
   ArrowUpRight,
 } from "lucide-react";
+import CartBadge from "../../features/cart/CartBadge";
 
 const navLinks = [
   { name: "Home", href: "/" },
-  { name: "Shop", href: "#shop" },
+  { name: "Shop", href: "#products" },
   { name: "Our Story", href: "#story" },
 ];
 
@@ -42,7 +43,7 @@ export default function LandingNavbar() {
           </span>
         </a>
 
-        <div className="hidden items-center gap-10 lg:gap-14 md:flex">
+        <div className="hidden items-center gap-10 md:flex lg:gap-14">
           {navLinks.map((link) => (
             <a
               key={link.name}
@@ -54,23 +55,31 @@ export default function LandingNavbar() {
           ))}
         </div>
 
-        <a
-          href="#shop"
-          className="hidden min-h-[60px] items-center justify-center gap-3 rounded-full bg-[#173F35] px-8 py-5 text-base font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#C58B45] lg:gap-4 lg:px-10 lg:text-lg md:inline-flex"
-        >
-          Explore Market
-          <ArrowUpRight size={20} />
-        </a>
+        <div className="hidden items-center gap-5 md:flex">
+          <CartBadge />
 
-        <button
-          type="button"
-          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="rounded-full border border-[#173F35]/20 p-3 text-[#173F35] md:hidden"
-        >
-          {menuOpen ? <X size={25} /> : <Menu size={25} />}
-        </button>
+          <a
+            href="#products"
+            className="inline-flex min-h-[60px] items-center justify-center gap-3 px-8 py-5 text-base font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#C58B45] lg:gap-4 lg:px-10 lg:text-lg"
+          >
+            Explore Market
+            <ArrowUpRight size={20} />
+          </a>
+        </div>
+
+        <div className="flex items-center gap-2 md:hidden">
+          <CartBadge />
+
+          <button
+            type="button"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="rounded-full border border-[#173F35]/20 p-3 text-[#173F35]"
+          >
+            {menuOpen ? <X size={25} /> : <Menu size={25} />}
+          </button>
+        </div>
       </nav>
 
       <AnimatePresence>
@@ -101,9 +110,9 @@ export default function LandingNavbar() {
               ))}
 
               <a
-                href="#shop"
+                href="#products"
                 onClick={() => setMenuOpen(false)}
-                className="inline-flex w-fit items-center gap-3 rounded-full bg-[#173F35] px-8 py-4 font-semibold text-white"
+                className="inline-flex w-fit items-center gap-3 px-8 py-4 font-semibold text-[#173F35]"
               >
                 Explore Market
                 <ArrowUpRight size={18} />
