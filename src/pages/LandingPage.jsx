@@ -4,6 +4,7 @@ import LandingHero from "../components/landing/LandingHero";
 import LandingCategories from "../components/landing/LandingCategories";
 import LandingFooter from "../components/landing/LandingFooter";
 import ProductGrid from "../features/products/ProductGrid";
+import CartDrawer from "../features/cart/CartDrawer";
 
 export default function LandingPage() {
   return (
@@ -21,6 +22,8 @@ export default function LandingPage() {
       <ProductGrid />
 
       <LandingFooter />
+
+      <CartDrawer />
     </main>
   );
 }
